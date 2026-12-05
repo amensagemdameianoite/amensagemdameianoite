@@ -1,0 +1,199 @@
+<!-- Versão 2.0.0 - 2026-12-05 -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Mensagem da Meia Noite - Início</title>
+  <meta name="description" content="A Mensagem da Meia Noite: rádio ao vivo, hinos da Harpa Cristã, pregações, testemunhos e documentos.">
+  <meta name="theme-color" content="#44691f">
+  <link rel="icon" href="https://www.amensagemdameianoite.com.br/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Analytics (mesmo código do site atual) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH2BWZ0ZTE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LH2BWZ0ZTE');
+  </script>
+</head>
+<body>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <div class="topbar">
+    <div class="wrap topbar__in">
+      <button class="btn-radio" type="button" data-action="radio" aria-pressed="false">
+        <span class="live-dot" aria-hidden="true"></span> Rádio ao vivo
+      </button>
+      <div class="social">
+        <a href="https://www.youtube.com/c/EquipeAMensagemdaMeiaNoite" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.75 15.02V8.98L15.5 12z"/></svg>
+        </a>
+        <a href="https://instagram.com/amensagemdameianoite" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://wa.me/5585996968525" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LOGO ============ -->
+  <header class="site-header">
+    <a class="logo" href="#/" data-route="">
+      <img src="https://www.amensagemdameianoite.com.br/imagens/logo/logo-site-amensagem.png"
+           alt="A Mensagem da Meia Noite - Haverá luz no tempo do entardecer" width="450" height="90">
+    </a>
+  </header>
+
+  <!-- ============ MENU (fixo ao rolar) ============ -->
+  <nav class="nav" aria-label="Menu principal">
+    <div class="wrap nav__in">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu do Site</button>
+      <ul class="nav__list" id="menu">
+        <li><a href="#/" data-route="">AO VIVO</a></li>
+        <li><a href="#/igrejas" data-route="igrejas" title="Lista das Igrejas da Mensagem">Igrejas</a></li>
+        <li><a href="#/videos" data-route="videos" title="Acesse nossa galeria de Vídeos">Vídeos</a></li>
+        <li><a href="#/hinos" data-route="hinos">Hinos</a></li>
+        <li><a href="#/testemunhos" data-route="testemunhos" title="Galeria dos Testemunhos dos Heróis da Fé">Testemunhos</a></li>
+        <li><a href="#/documentos" data-route="documentos">Documentos</a></li>
+        <li><a href="https://branham.org/home" target="_blank" rel="noopener">W.Branham</a></li>
+        <li><a href="#/contato" data-route="contato">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ============ CARROSSEL DE BANNERS (AO VIVO + convites) ============ -->
+    <section class="hero-wrap" id="top-slot" aria-label="Destaques: rádio ao vivo e convites">
+      <div class="wrap">
+        <div class="hero" id="hero" role="region" aria-roledescription="carrossel" aria-label="Rádio ao vivo e convites">
+          <div class="hero__track" id="hero-track">
+
+            <!-- Slide 1: Rádio ao vivo -->
+            <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="1: Rádio ao vivo">
+              <div class="radio">
+                <div class="radio__img">
+                  <img src="https://www.amensagemdameianoite.com.br/imagens/banner-paginas/bannerradio.jpg" alt="Microfone de estúdio - Rádio online">
+                </div>
+                <div class="radio__body">
+                  <span class="badge-live"><span class="live-dot" aria-hidden="true"></span> AO VIVO</span>
+                  <h2 id="t-radio">Escute nossa Rádio online</h2>
+                  <p>Louvores e mensagens, direto aqui no site. Você pode continuar navegando enquanto escuta.</p>
+                  <button class="btn-big" type="button" data-action="radio" aria-pressed="false">&#9654; Ouvir agora</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: convite (o banner diz "Hoje": trocar quando passar o dia) -->
+            <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2: Convite Tabernáculo Bom Jardim">
+              <img src="imagens/banner-convite-18h30.jpg" width="1672" height="941" loading="lazy"
+                   alt="Convite do Tabernáculo Bom Jardim: hoje a partir das 18:30hs. Rua Francisco Inácio com rua Ricardo Fernandes, bairro Presidente Vargas.">
+            </div>
+
+            <!-- Slide 3: convite da reunião de quarta-feira -->
+            <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3: Convite reunião de quarta-feira">
+              <img src="imagens/banner-convite-quarta-19h.jpg" width="1672" height="941" loading="lazy"
+                   alt="Convite do Tabernáculo Bom Jardim: reunião nesta quarta-feira às 19 horas. Cidade Palhano, Distrito São José, Assentamento Vale de Santa Maria, Casa Grande. A presença de Deus faz a diferença!">
+            </div>
+
+          </div>
+          <button class="hero__btn hero__btn--prev" type="button" aria-label="Slide anterior">&#8249;</button>
+          <button class="hero__btn hero__btn--next" type="button" aria-label="Próximo slide">&#8250;</button>
+          <div class="hero__dots" id="hero-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo da página (muda conforme o endereço #/...) + coluna lateral em todas as páginas -->
+    <div class="wrap layout">
+      <div id="view" tabindex="-1"></div>
+      <aside id="side" aria-label="Mensagens em destaque - Pregações"></aside>
+    </div>
+
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="wrap footer__links">
+      <a href="https://www.amensagemdameianoite.com.br/pedido-de-oracao" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z"/></svg></span>
+        Pedido de Oração
+      </a>
+      <a href="https://www.amensagemdameianoite.com.br/fazer-um-comentario" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        Enviar Comentário
+      </a>
+      <a href="https://www.amensagemdameianoite.com.br/indicar-nosso-site" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></span>
+        Indique nosso site
+      </a>
+      <a href="https://www.youtube.com/channel/UCnCP-sES-Sy-VxuQe6YhSgw/videos" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+        Vídeos no YouTube
+      </a>
+    </div>
+    <p class="footer__copy">Todos os direitos reservados <span id="year">2026</span> &copy; - <a href="https://www.amensagemdameianoite.com.br">amensagemdameianoite.com.br</a></p>
+  </footer>
+
+  <!-- ============ BARRA DE PLAYER (aparece ao tocar) ============ -->
+  <div class="player" id="player" hidden role="region" aria-label="Player de áudio">
+    <audio id="audio" preload="none"></audio>
+
+    <div class="player__info">
+      <span class="player__badge" id="p-badge">HINO</span>
+      <div class="marquee" id="p-title-box" aria-live="polite"><span class="marquee__track" id="p-title"></span></div>
+      <span class="player__status" id="p-status" role="status"></span>
+    </div>
+
+    <div class="player__controls">
+      <button class="pbtn" id="p-prev" type="button" aria-label="Hino anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+      </button>
+      <button class="pbtn pbtn--main" id="p-play" type="button" aria-label="Tocar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path fill="currentColor" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button class="pbtn" id="p-next" type="button" aria-label="Próximo hino">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5l11 7L4 19z"/></svg>
+      </button>
+    </div>
+
+    <div class="player__time">
+      <span id="p-cur">0:00</span>
+      <input id="p-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posição do hino">
+      <span id="p-dur">0:00</span>
+      <span class="player__live" id="p-live"><span class="live-dot" aria-hidden="true"></span> AO VIVO</span>
+    </div>
+
+    <div class="player__side">
+      <button class="pbtn pbtn--sm" id="p-mode-repeat" type="button" aria-pressed="false" aria-label="Repetir hino" title="Repetir">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+      </button>
+      <button class="pbtn pbtn--sm" id="p-mode-shuffle" type="button" aria-pressed="false" aria-label="Aleatório" title="Aleatório">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+      </button>
+      <button class="pbtn pbtn--sm" id="p-mute" type="button" aria-label="Silenciar" title="Volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      </button>
+      <input id="p-vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+      <button class="pbtn pbtn--sm" id="p-collapse" type="button" aria-expanded="true" aria-label="Recolher player" title="Recolher">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <button class="pbtn pbtn--sm" id="p-close" type="button" aria-label="Fechar player" title="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
