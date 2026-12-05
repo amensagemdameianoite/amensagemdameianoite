@@ -1,4 +1,4 @@
-/* Versão 2.0.0 - 2026-12-05 */
+/* Versão 2.1.0 - 2026-12-05 */
 /* ===== Variáveis ===== */
 :root {
   --green: #5b8c2a;
@@ -423,3 +423,22 @@ input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border-radius
 .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
 .form-msg { margin: 0; color: #b00020; font: 14px var(--font-ui); min-height: 1em; }
 .contact-links { font: 16px var(--font-ui); line-height: 2; }
+
+/* ===== v2.1.0: compartilhar, rodapé com formulários, popup ===== */
+.share { position: relative; }
+.share > button, .social .share button { color: #fff; background: none; border: 0; cursor: pointer; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
+.share > button:hover { background: rgba(255, 255, 255, .16); }
+.share svg { width: 20px; height: 20px; }
+.share__menu { position: absolute; right: 0; top: 40px; z-index: 80; min-width: 200px; background: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .25); padding: 6px; display: grid; }
+.share__menu a, .share__menu button { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 12px; font: 600 15px var(--font-ui); color: var(--ink); border-radius: 8px; }
+.share__menu a:hover, .share__menu button:hover, .share__menu a:focus-visible, .share__menu button:focus-visible { background: #eef5e3; }
+.footer__links .flink { all: unset; box-sizing: border-box; cursor: pointer; color: #fff; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.footer__links .flink:hover .ico { background: var(--blue-d); transform: translateY(-2px); }
+.footer__links .flink:focus-visible, .footer__links a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.modal { border: 0; border-radius: 16px; padding: 24px; width: min(560px, 100% - 24px); max-height: calc(100vh - 24px); overflow: auto; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+.modal::backdrop { background: rgba(0, 0, 0, .55); }
+.modal h2 { margin: 0 40px 16px 0; font: 700 22px var(--font-ui); color: var(--brown); }
+.modal__close-form { position: absolute; top: 10px; right: 12px; margin: 0; }
+.modal__close { background: none; border: 0; font-size: 32px; line-height: 1; cursor: pointer; color: var(--muted); width: 40px; height: 40px; }
+.layout--full { grid-template-columns: minmax(0, 1fr); }
+.layout--full #side { display: none; }

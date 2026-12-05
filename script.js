@@ -1,4 +1,4 @@
-/* Versão 2.0.0 - 2026-12-05 */
+/* Versão 2.1.0 - 2026-12-05 */
 /* =====================================================================
    A Mensagem da Meia Noite - site de página única (rotas por #)
    Depende de data.js (SITE, CONFIG, SERMONS, FOLHETOS, DOCS, HYMNS,
@@ -596,6 +596,86 @@
     }
   });
 
+
+  /* =====================================================================
+     COMPARTILHAR (ícone no topo)
+     ===================================================================== */
+  (function initShare() {
+    const btn = $('#share-btn'), box = $('#share-menu');
+    const url = () => location.href.split('#')[0];
+    const title = 'A Mensagem da Meia Noite';
+    const enc = encodeURIComponent;
+    const links = [
+      ['WhatsApp', () => 'https://wa.me/?text=' + enc(title + ' ' + url())],
+      ['Facebook', () => 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url())],
+      ['X (Twitter)', () => 'https://twitter.com/intent/tweet?text=' + enc(title) + '&url=' + enc(url())],
+      ['Telegram', () => 'https://t.me/share/url?url=' + enc(url()) + '&text=' + enc(title)],
+      ['E-mail', () => 'mailto:?subject=' + enc(title) + '&body=' + enc(url())]
+    ];
+    box.innerHTML = links.map((l, i) => '<a href="#" data-i="' + i + '" target="_blank" rel="noopener">' + l[0] + '</a>').join('') + '<button type="button" data-copy>Copiar link</button>';
+    const close = () => { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', async () => {
+      if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ title: title, url: url() }); } catch (e) { /* cancelado */ }
+        return;
+      }
+      box.hidden = !box.hidden;
+      btn.setAttribute('aria-expanded', String(!box.hidden));
+    });
+    box.addEventListener('click', async (e) => {
+      const a = e.target.closest('a[data-i]');
+      if (a) { a.href = links[+a.dataset.i][1](); setTimeout(close, 0); return; }
+      if (e.target.closest('[data-copy]')) {
+        const b = e.target.closest('[data-copy]');
+        try { await navigator.clipboard.writeText(url()); b.textContent = 'Link copiado!'; }
+        catch (err) { b.textContent = url(); }
+        setTimeout(() => { b.textContent = 'Copiar link'; close(); }, 1500);
+      }
+    });
+    document.addEventListener('click', (e) => { if (!box.hidden && !e.target.closest('.share')) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) { close(); btn.focus(); } });
+  })();
+
+  /* =====================================================================
+     FORMULÁRIOS DO RODAPÉ (popup, só o formulário; envia pelo WhatsApp)
+     ===================================================================== */
+  (function initModals() {
+    const dlg = $('#modal'), form = $('#modal-form'), ttl = $('#modal-title');
+    const f = (n, l, o) => { o = o || {}; return '<label><span>' + l + '</span>' + (o.area
+      ? '<textarea name="' + n + '" rows="5" maxlength="1000"' + (o.req ? ' required' : '') + '></textarea>'
+      : '<input type="' + (o.type || 'text') + '" name="' + n + '" maxlength="100"' + (o.req ? ' required' : '') + '>') + '</label>'; };
+    const FORMS = {
+      oracao: { title: 'Pedido de Oração', intro: 'Pedido de oração enviado pelo site.', fields: [['nome', 'Seu nome', { req: 1 }], ['cidade', 'Cidade'], ['pedido', 'Seu pedido de oração', { area: 1, req: 1 }]] },
+      comentario: { title: 'Enviar Comentário', intro: 'Comentário enviado pelo site.', fields: [['nome', 'Seu nome', { req: 1 }], ['email', 'E-mail', { type: 'email' }], ['comentario', 'Seu comentário', { area: 1, req: 1 }]] },
+      indique: { title: 'Indique nosso site', intro: 'Indicação do site.', fields: [['nome', 'Seu nome', { req: 1 }], ['amigo', 'Nome de quem você indica', { req: 1 }], ['contato', 'WhatsApp ou e-mail de quem você indica'], ['msg', 'Mensagem (opcional)', { area: 1 }]] }
+    };
+    let cur = null, opener = null;
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-modal]');
+      if (!b) return;
+      cur = FORMS[b.dataset.modal]; opener = b;
+      ttl.textContent = cur.title;
+      form.innerHTML = cur.fields.map((x) => f(x[0], x[1], x[2])).join('') +
+        '<p class="form-msg" id="modal-msg" role="status"></p><button class="btn-big" type="submit">Enviar pelo WhatsApp</button>';
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      form.elements[0].focus();
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // clique fora fecha
+    dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = $('#modal-msg');
+      const v = (n) => (form.elements[n].value || '').trim();
+      const missing = cur.fields.find((x) => x[2] && x[2].req && !v(x[0]));
+      if (missing) { msg.textContent = 'Preencha: ' + missing[1].toLowerCase() + '.'; form.elements[missing[0]].focus(); return; }
+      if (form.elements.email && v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) { msg.textContent = 'Confira o e-mail digitado.'; form.elements.email.focus(); return; }
+      const lines = ['*' + cur.title + '* - ' + cur.intro, ''];
+      cur.fields.forEach((x) => { if (v(x[0])) lines.push(x[1] + ': ' + v(x[0])); });
+      window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+      dlg.close();
+    });
+  })();
+
   /* =====================================================================
      ROTAS
      ===================================================================== */
@@ -609,6 +689,7 @@
     const r = ROUTES[key];
     view.innerHTML = r.fn();
     topSlot.hidden = key !== '';
+    $('.layout').classList.toggle('layout--full', key === 'contato'); // sem a coluna de pregações onde há formulário
     if (key === '') hero.refit();
     document.title = (key === '' ? 'A Mensagem da Meia Noite - Início' : r.title + ' - A Mensagem da Meia Noite');
     $$('.nav__list a[data-route]').forEach((a) => {
