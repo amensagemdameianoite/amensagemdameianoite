@@ -1,4 +1,4 @@
-/* Versão 2.1.0 - 2026-12-05 */
+/* Versão 2.2.1 - 2026-12-05 */
 /* =====================================================================
    A Mensagem da Meia Noite - site de página única (rotas por #)
    Depende de data.js (SITE, CONFIG, SERMONS, FOLHETOS, DOCS, HYMNS,
@@ -203,32 +203,13 @@
       '<section class="panel"><div class="grid">' + DOCUMENTS.map(cardHTML).join('') + '</div></section>';
   }
 
-  function contatoView() {
-    const field = (name, label, type, extra) => '<label><span>' + label + '</span><input type="' + (type || 'text') + '" name="' + name + '" maxlength="100" ' + (extra || '') + '></label>';
-    return pageHead('Contato', 'Fale conosco') +
-      '<section class="panel"><h2 class="section__title" id="h-form">Preencha os campos abaixo para falar conosco</h2>' +
-      '<form class="form" id="contact-form" novalidate aria-labelledby="h-form">' +
-      '<div class="form-row">' + field('nome', 'Seu nome', 'text', 'required autocomplete="name"') + field('email', 'E-mail', 'email', 'autocomplete="email"') + '</div>' +
-      '<div class="form-row">' + field('cidade', 'Cidade', 'text', 'autocomplete="address-level2"') + field('estado', 'Estado', 'text') + field('pais', 'País', 'text', 'autocomplete="country-name"') + '</div>' +
-      '<label><span>Digite sua mensagem</span><textarea name="mensagem" rows="5" maxlength="1000" required></textarea></label>' +
-      '<p class="form-msg" id="form-msg" role="status"></p>' +
-      '<button class="btn-big" type="submit">Enviar pelo WhatsApp</button>' +
-      '<p class="hint">Ao enviar, o WhatsApp abre com a sua mensagem pronta para você confirmar o envio.</p></form></section>' +
-      '<section class="panel"><h2 class="section__title section__title--brown">Outras formas de contato</h2><ul class="contact-links">' +
-      '<li><a href="https://wa.me/' + esc(CONFIG.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a></li>' +
-      '<li><a href="https://instagram.com/amensagemdameianoite" target="_blank" rel="noopener">Instagram</a></li>' +
-      '<li><a href="https://www.youtube.com/c/EquipeAMensagemdaMeiaNoite" target="_blank" rel="noopener">YouTube</a></li>' +
-      '<li><a href="https://www.amensagemdameianoite.com.br/pedido-de-oracao" target="_blank" rel="noopener">Pedido de oração</a></li></ul></section>';
-  }
-
   const ROUTES = {
     '': { title: 'Início', fn: homeView },
     hinos: { title: 'Hinos', fn: hinosView },
     videos: { title: 'Pregações', fn: videosView },
     igrejas: { title: 'Igrejas', fn: igrejasView },
     testemunhos: { title: 'Testemunhos', fn: testemunhosView },
-    documentos: { title: 'Documentos', fn: documentosView },
-    contato: { title: 'Contato', fn: contatoView }
+    documentos: { title: 'Documentos', fn: documentosView }
   };
 
   /* ---------- coluna lateral (em todas as páginas) ---------- */
@@ -260,32 +241,6 @@
     if (count) count.textContent = q ? total + ' encontrado(s)' : inp.dataset.total + ' ' + inp.dataset.unit;
   });
 
-  /* ---------- formulário de contato (abre o WhatsApp) ---------- */
-  view.addEventListener('submit', (e) => {
-    const form = e.target.closest('#contact-form');
-    if (!form) return;
-    e.preventDefault();
-    const v = (n) => (form.elements[n].value || '').trim();
-    const msg = $('#form-msg', form);
-    if (!v('nome') || !v('mensagem')) {
-      msg.textContent = 'Preencha pelo menos o seu nome e a mensagem.';
-      (v('nome') ? form.elements.mensagem : form.elements.nome).focus();
-      return;
-    }
-    if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) {
-      msg.textContent = 'Confira o e-mail digitado.';
-      form.elements.email.focus();
-      return;
-    }
-    msg.textContent = '';
-    const linhas = ['Olá! Mensagem enviada pelo site A Mensagem da Meia Noite.', '', 'Nome: ' + v('nome')];
-    if (v('email')) linhas.push('E-mail: ' + v('email'));
-    const local = [v('cidade'), v('estado'), v('pais')].filter(Boolean).join(' / ');
-    if (local) linhas.push('Local: ' + local);
-    linhas.push('', v('mensagem'));
-    window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(linhas.join('\n')), '_blank', 'noopener');
-  });
-
   /* =====================================================================
      CARROSSEL DE BANNERS (rádio + convites) - aparece só na Home
      ===================================================================== */
@@ -299,7 +254,7 @@
     const dots = $$('.hero__dot', dotsBox);
 
     // a altura do carrossel acompanha o slide visível (sem faixas vazias no celular)
-    function fit() { const h = slides[cur].offsetHeight; if (h) track.style.height = h + 'px'; }
+    function fit() { /* altura fixa pelo CSS */ }
     function mark(i) {
       cur = i;
       dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
@@ -645,16 +600,23 @@
       ? '<textarea name="' + n + '" rows="5" maxlength="1000"' + (o.req ? ' required' : '') + '></textarea>'
       : '<input type="' + (o.type || 'text') + '" name="' + n + '" maxlength="100"' + (o.req ? ' required' : '') + '>') + '</label>'; };
     const FORMS = {
+      contato: { title: 'Contato', intro: 'Mensagem enviada pelo site.', fields: [['nome', 'Seu nome', { req: 1 }], ['email', 'E-mail', { type: 'email' }], ['cidade', 'Cidade'], ['estado', 'Estado'], ['pais', 'País'], ['mensagem', 'Digite sua mensagem', { area: 1, req: 1 }]] },
       oracao: { title: 'Pedido de Oração', intro: 'Pedido de oração enviado pelo site.', fields: [['nome', 'Seu nome', { req: 1 }], ['cidade', 'Cidade'], ['pedido', 'Seu pedido de oração', { area: 1, req: 1 }]] },
       comentario: { title: 'Enviar Comentário', intro: 'Comentário enviado pelo site.', fields: [['nome', 'Seu nome', { req: 1 }], ['email', 'E-mail', { type: 'email' }], ['comentario', 'Seu comentário', { area: 1, req: 1 }]] },
       indique: { title: 'Indique nosso site', intro: 'Indicação do site.', fields: [['nome', 'Seu nome', { req: 1 }], ['amigo', 'Nome de quem você indica', { req: 1 }], ['contato', 'WhatsApp ou e-mail de quem você indica'], ['msg', 'Mensagem (opcional)', { area: 1 }]] }
     };
+    const BANNER = SITE + 'imagens/banner-paginas/banner-faleonosco.jpg';
     let cur = null, opener = null;
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-modal]');
       if (!b) return;
       cur = FORMS[b.dataset.modal]; opener = b;
       ttl.textContent = cur.title;
+      const bn = $('#modal-banner');
+      bn.hidden = true;
+      bn.onload = () => { bn.hidden = false; };
+      bn.onerror = () => { bn.hidden = true; };
+      bn.src = BANNER;
       form.innerHTML = cur.fields.map((x) => f(x[0], x[1], x[2])).join('') +
         '<p class="form-msg" id="modal-msg" role="status"></p><button class="btn-big" type="submit">Enviar pelo WhatsApp</button>';
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
@@ -685,11 +647,10 @@
 
   function route() {
     let key = keyFromHash();
-    if (!ROUTES[key]) key = '';
+    if (!ROUTES[key]) { if (key && location.replace) { location.replace('#/'); return; } key = ''; }
     const r = ROUTES[key];
     view.innerHTML = r.fn();
     topSlot.hidden = key !== '';
-    $('.layout').classList.toggle('layout--full', key === 'contato'); // sem a coluna de pregações onde há formulário
     if (key === '') hero.refit();
     document.title = (key === '' ? 'A Mensagem da Meia Noite - Início' : r.title + ' - A Mensagem da Meia Noite');
     $$('.nav__list a[data-route]').forEach((a) => {

@@ -1,5 +1,5 @@
 # A Mensagem da Meia Noite - site (Fase 1, todas as páginas)
-Versão atual: 2.1.0 (veja CHANGELOG.md)
+Versão atual: 2.2.1 (veja CHANGELOG.md)
 
 Site estático (HTML/CSS/JS). Para publicar no GitHub Pages: envie todos os arquivos desta pasta (incluindo `imagens/`) e ative Pages.
 

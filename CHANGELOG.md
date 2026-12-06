@@ -2,6 +2,20 @@
 
 Regra: a cada modificação, subir a versão (comentário no topo de index.html, style.css, script.js e data.js) e registrar aqui.
 
+## 2.2.1 - 2026-12-05
+- Logo trocada pela versão com trigo dourado e fundo transparente (imagens/logo-meia-noite.png), direto na barra, sem a placa branca.
+
+## 2.2.0 - 2026-12-05
+- Logo nova (imagens/logo-meia-noite.jpg) na mesma linha do menu, dentro da barra; faixa branca da logo removida.
+- "Contato" saiu do menu; agora é um popup aberto pelo rodapé. A página #/contato foi removida (o endereço antigo volta ao início).
+- Popups com imagem de cabeçalho (banner-faleonosco.jpg do site atual, usado nos 4 popups); botão fechar em círculo branco.
+- Carrossel com tamanho fixo e mais baixo (computador 21:8; celular 250 px); convites cortados nas bordas no computador.
+- Cores NÃO foram alteradas (mudança para laranja ficou para depois).
+
+## 2.1.1 - 2026-12-05
+- Correção: ícone de compartilhar e botões do rodapé apareciam com visual de botão padrão do navegador (agora com estilos explícitos).
+- Arquivos CSS/JS com número de versão no endereço (?v=2.1.1) para o GitHub/navegador não usar a versão antiga em cache.
+
 ## 2.1.0 - 2026-12-05
 - Rodapé: Pedido de Oração | Enviar Comentário | Indique nosso site | Contato. Os três primeiros abrem um popup só com o formulário (envio pelo WhatsApp); Contato leva à página de contato.
 - Página Contato sem a coluna "Mensagens em destaque - Pregações".
