@@ -2,6 +2,13 @@
 
 Regra: a cada modificação, subir a versão (comentário no topo de index.html, style.css, script.js e data.js) e registrar aqui.
 
+## 2.2.3 - 2026-12-05
+- Popups do rodapé, cada um com a sua imagem de cabeçalho: Pedido de Oração (banner-pedido-de-oracao.jpg), Enviar Comentário (imagens/banner-comentario.jpg, dentro do site), Indique nosso site (banner-indique.jpg) e Contato (banner-faleonosco.jpg). As três ligadas ao site atual somem se o site antigo sair do ar.
+
+## 2.2.2 - 2026-12-05
+- Carrossel: convites aparecem inteiros (sem cortar título nem endereço) com a altura fixa; as laterais são preenchidas pelo próprio convite desfocado.
+- Slide da rádio em janelas médias (761 a 940 px): esconde o texto de apoio para o botão não ser cortado.
+
 ## 2.2.1 - 2026-12-05
 - Logo trocada pela versão com trigo dourado e fundo transparente (imagens/logo-meia-noite.png), direto na barra, sem a placa branca.
 

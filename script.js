@@ -1,4 +1,4 @@
-/* Versão 2.2.1 - 2026-12-05 */
+/* Versão 2.2.3 - 2026-12-05 */
 /* =====================================================================
    A Mensagem da Meia Noite - site de página única (rotas por #)
    Depende de data.js (SITE, CONFIG, SERMONS, FOLHETOS, DOCS, HYMNS,
@@ -605,7 +605,8 @@
       comentario: { title: 'Enviar Comentário', intro: 'Comentário enviado pelo site.', fields: [['nome', 'Seu nome', { req: 1 }], ['email', 'E-mail', { type: 'email' }], ['comentario', 'Seu comentário', { area: 1, req: 1 }]] },
       indique: { title: 'Indique nosso site', intro: 'Indicação do site.', fields: [['nome', 'Seu nome', { req: 1 }], ['amigo', 'Nome de quem você indica', { req: 1 }], ['contato', 'WhatsApp ou e-mail de quem você indica'], ['msg', 'Mensagem (opcional)', { area: 1 }]] }
     };
-    const BANNER = SITE + 'imagens/banner-paginas/banner-faleonosco.jpg';
+    const BP = SITE + 'imagens/banner-paginas/';
+    const BANNERS = { contato: BP + 'banner-faleonosco.jpg', oracao: BP + 'banner-pedido-de-oracao.jpg', comentario: 'imagens/banner-comentario.jpg', indique: BP + 'banner-indique.jpg' };
     let cur = null, opener = null;
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-modal]');
@@ -616,7 +617,8 @@
       bn.hidden = true;
       bn.onload = () => { bn.hidden = false; };
       bn.onerror = () => { bn.hidden = true; };
-      bn.src = BANNER;
+      bn.alt = cur.title;
+      bn.src = BANNERS[b.dataset.modal];
       form.innerHTML = cur.fields.map((x) => f(x[0], x[1], x[2])).join('') +
         '<p class="form-msg" id="modal-msg" role="status"></p><button class="btn-big" type="submit">Enviar pelo WhatsApp</button>';
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');

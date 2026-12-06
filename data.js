@@ -1,4 +1,4 @@
-/* Versão 2.2.1 - 2026-12-05 */
+/* Versão 2.2.3 - 2026-12-05 */
 /* =====================================================================
    DADOS DO SITE (Fase 1 - dados fixos)
    Na Fase 2, estas listas virão do painel de administração.

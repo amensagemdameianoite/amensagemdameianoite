@@ -1,4 +1,4 @@
-/* Versão 2.2.1 - 2026-12-05 */
+/* Versão 2.2.3 - 2026-12-05 */
 /* ===== Variáveis ===== */
 :root {
   --green: #5b8c2a;
@@ -487,3 +487,20 @@ input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border-radius
 .nav__logo { background: transparent; box-shadow: none; border-radius: 0; margin: 4px 0; }
 .nav__logo img { width: 250px; }
 @media (max-width: 860px) { .nav__logo img { width: 200px; } }
+
+/* v2.2.2: convites inteiros (sem corte), laterais com o próprio convite desfocado */
+.hero__slide--invite { position: relative; overflow: hidden; background: #2a1805; }
+.hero__slide--invite::before {
+  content: ''; position: absolute; inset: -24px; background: var(--bg) center / cover no-repeat;
+  filter: blur(18px) brightness(.65); transform: scale(1.05);
+}
+.hero__slide--invite > img { position: relative; z-index: 1; object-fit: contain !important; background: transparent !important; }
+/* slide da rádio em janelas médias: sem o texto de apoio, para o botão nunca ser cortado */
+@media (min-width: 761px) and (max-width: 940px) {
+  .hero__slide .radio__body { padding: 14px 20px; }
+  .hero__slide .radio__body p { display: none; }
+  .hero__slide .radio__body h2 { font-size: 22px; }
+}
+
+/* v2.2.3: cada popup com a sua imagem (proporção larga, sem cortar o título da imagem) */
+.modal__banner { height: auto; aspect-ratio: 2.6 / 1; object-fit: cover; background: #0b1a2a; }
